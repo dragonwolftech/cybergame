@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+const E=require('../engine.js'),S=require('../saves.js');
+const memory=(initial={})=>{let data={...initial};return {getItem:k=>data[k]??null,setItem:(k,v)=>{data[k]=v}}};
+const old=E.start('LEGACY','Ghost');E.choice(old,'accept');
+let storage=memory({[S.LEGACY]:JSON.stringify(old)}),saves=S.create(storage);
+assert.equal(saves.latest(),0);assert.equal(saves.get(0).state.node,'prep');assert.equal(saves.get(0).state.portrait,'player');
+let s=saves.load(0);s.portrait='runner-a';E.choice(s,'stock');saves.write(0,s,true);
+assert.equal(saves.firstEmpty(),1);
+saves.write(1,s,false);
+E.choice(s,'ghost');saves.write(0,s,true);
+assert.equal(saves.get(1).state.node,'gate');assert.equal(saves.get(0).state.node,'security');
+let reopened=S.create(storage);assert.equal(reopened.latest(),0);assert.deepEqual(reopened.get(0).state,s);
+const exported=S.encode(s);assert.deepEqual(S.decode(exported),s);reopened.write(2,S.decode(exported),true);assert.equal(reopened.latest(),2);assert.equal(reopened.get(2).state.portrait,'runner-a');assert.equal(reopened.firstEmpty(),-1);
+assert.throws(()=>S.decode('not json'));assert.throws(()=>S.decode(JSON.stringify({format:'the-outside-save',schema:2,state:s})));assert.throws(()=>S.decode(JSON.stringify({...s,neural:500})));assert.throws(()=>S.decode(JSON.stringify({...s,portrait:'invalid'})));
+const unavailable=S.create({getItem(){throw Error()},setItem(){throw Error()}});unavailable.write(0,s,true);assert.equal(unavailable.available(),false);assert.equal(unavailable.get(0).state.node,'security');
+console.log('Save migration, slot isolation, persistent reload, export/import, validation and unavailable-storage tests passed.');

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e12">
+<title>The Outside — Project Liminal</title>
+<link rel="stylesheet" href="style.css">
+<script src="engine.js" defer></script><script src="saves.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" id="brand-home" href="./" aria-label="The Outside main menu"><span class="sigil">◈</span><span>THE <b>OUTSIDE</b><small>PROJECT LIMINAL</small></span></a><div class="top-center"><span class="online-dot"></span> MERIDIAN NETWORK <span class="divider">/</span> 2079</div><div class="top-actions"><span id="save-state" aria-live="polite">LOCAL SAVE</span><button id="menu-btn" class="header-button" hidden>MENU</button><button id="saves-btn" class="header-button" hidden>SAVES</button><button id="help-btn" class="icon-btn" aria-label="Game help">?</button><button id="reset-btn" class="icon-btn" aria-label="Restart game" hidden>↻</button></div></header>
+<main id="main-menu" class="main-menu" aria-label="Main menu">
+<section class="menu-hero">
+  <div class="menu-shade"></div>
+  <div class="menu-content">
+    <div class="menu-kicker"><span class="online-dot"></span> MERIDIAN / 2079</div>
+    <h1>THE<br><span>OUTSIDE</span></h1>
+    <p class="menu-subtitle">PROJECT LIMINAL</p>
+    <p class="menu-premise">A corporate espionage contract leads you into a machine intelligence humanity cannot comprehend.</p>
+    <div class="menu-actions">
+      <button id="continue-btn" class="menu-action primary"><span>CONTINUE</span><small id="continue-detail">No active save</small></button>
+      <button id="new-btn" class="menu-action"><span>NEW GAME</span><small>Create your runner and begin the contract</small></button>
+      <button id="load-btn" class="menu-action"><span>LOAD GAME</span><small>Manage three save slots or import a backup</small></button>
+    </div>
+    <div class="menu-links"><button id="menu-help">RUNNER MANUAL</button><button id="feedback-btn">PLAYTEST FEEDBACK</button><button id="notes-btn">WHAT'S NEW</button></div>
+  </div>
+  <div class="menu-contract"><div class="contract-sigil">◈</div><div><span>INCOMING CONTRACT</span><strong>VESPER DYNAMICS</strong><small>CLASSIFIED · L-017</small></div></div>
+</section>
+<section class="menu-lower">
+  <div><h2>THE CONTRACT</h2><p>Infiltrate a private research network, recover the Liminal archive, and get out before corporate security traces your signal. Every choice carries a cost.</p></div>
+  <div><h2>PLAYABLE ALPHA</h2><p>Version 0.2.0 · One branching mission. Multiple outcomes. Progress stays in this browser; export a save to carry it elsewhere.</p></div>
+  <div><h2>CONTENT NOTE</h2><p>Technological cosmic horror, disturbing imagery, and loss of identity. All hacking is a fictional simulation.</p></div>
+</section>
+</main>
+<main class="game" id="game-screen" hidden>
+<aside class="runner panel">
+<div class="section-title"><span>OPERATOR</span><span class="dim">ID / 01</span></div>
+<div class="player-portrait portrait player" id="player-portrait"><div class="portrait-label"><span class="dot"></span><span id="portrait-handle">GHOST</span><small id="role-label">INDEPENDENT RUNNER</small></div></div>
+<div class="runner-name"><div><small>CALLSIGN</small><strong id="runner-name">GHOST</strong></div><button id="profile-btn" class="tiny-button" title="Edit callsign and specialization">EDIT</button></div>
+<div class="stats">
+<div class="stat"><label>NEURAL INTEGRITY <b id="neural-value">100%</b></label><div class="meter"><i id="neural-bar" style="--fill:100%"></i></div></div>
+<div class="stat"><label>RAM <b id="ram-value">8/8</b></label><div class="meter ram"><i id="ram-bar"></i></div></div>
+<div class="stat"><label>TRACE <b id="trace-value">0%</b></label><div class="meter red"><i id="trace-bar"></i></div></div>
+<div class="stat"><label>COGNITIVE STABILITY <b id="stability-value">100%</b></label><div class="meter amber"><i id="stability-bar"></i></div></div>
+<div class="stat"><label>CONTAMINATION <b id="contam-value">0%</b></label><div class="meter purple"><i id="contam-bar"></i></div></div>
+</div>
+<div class="mini-grid"><div><small>AI ATTENTION</small><b id="attention-value">0%</b></div><div><small>ABYSSAL KNOWLEDGE</small><b id="knowledge-value">0</b></div></div>
+<div class="wallet"><div><small>CREDIT BALANCE</small><strong id="money-value">₡ 2,500</strong></div><span>◌</span></div>
+<div class="section-title loadout-title"><span>CYBERDECK</span><span class="dim">MK. II</span></div>
+<div class="deck-actions"><button data-tool="recover"><span class="deck-icon">↻</span><span>RECOMPILE<small>Restore 3 RAM · +18 trace</small></span></button><button data-tool="mask"><span class="deck-icon">◌</span><span>GHOST MASK<small>2 RAM · reduce trace by 12</small></span></button><button data-tool="anchor"><span class="deck-icon">⌁</span><span>GROUND<small>1 RAM · restore stability by 12</small></span></button></div>
+</aside>
+<section class="mission panel">
+<div class="section-title mission-top"><span><span class="redtext">◉</span> ACTIVE CONTRACT</span><span id="chapter">PHASE 01 / BRIEFING</span></div>
+<div id="scene-hero" class="scene-hero portrait city">
+<div class="scene-shade"></div><div class="scene-caption"><div class="eyebrow" id="location">MERIDIAN / LOWER WARD</div><h1 id="scene-title">The commission</h1><div class="subcaption" id="scene-subtitle">Contract incoming · Secure line</div></div>
+</div>
+<div class="speaker-strip"><div class="speaker-avatar portrait fixer" id="speaker-avatar"></div><div><strong id="speaker">MARA QUILL</strong><small id="speaker-role">FIXER · ENCRYPTED CHANNEL</small></div><span id="speaker-status" class="speaker-status">● CONNECTED</span></div>
+<div class="story-scroll" id="story-scroll" tabindex="0" aria-label="Mission transcript"><div id="story"></div></div>
+<div class="choice-header"><span>SELECT RESPONSE</span><small>CLICK OR PRESS 1–9</small></div>
+<div class="choices" id="choices"></div>
+<form id="terminal" class="terminal"><label for="command" aria-label="Terminal prompt">›</label><input id="command" autocomplete="off" placeholder="Enter command… (help)" spellcheck="false"><button type="submit">RUN</button></form>
+</section>
+<aside class="intel panel">
+<div class="section-title"><span>CONTRACT DATA</span><span class="dim">L-017</span></div>
+<div class="contract-info"><div class="contract-badge">VESPER DYNAMICS<span>RESTRICTED</span></div><h2>Project Liminal</h2><p>Retrieve the research archive. Disconnect before corporate security identifies you.</p><div class="reward"><span>PAYOUT</span><b>₡ 25,000</b></div></div>
+<div class="section-title"><span>NETWORK ARCHITECTURE</span><span id="connection-label" class="dim">OFFLINE</span></div>
+<div id="map" class="network-map"></div>
+<div class="section-title tabs" role="tablist" aria-label="Intelligence"><button role="tab" aria-selected="true" data-tab="objectives">OBJECTIVES</button><button role="tab" aria-selected="false" data-tab="journal">JOURNAL</button><button role="tab" aria-selected="false" data-tab="inventory">ITEMS</button></div>
+<div id="intel-content" class="intel-content" role="tabpanel"></div>
+<div class="warning" id="warning"><span>△</span><p>Corporate security will trace repeated network activity. Manage RAM and withdraw before the trace reaches 100%.</p></div>
+</aside>
+</main>
+<footer><span>THE OUTSIDE <span class="dim">/</span> ORIGINAL TECHNOLOGICAL COSMIC HORROR RPG</span><span id="footer-status">SYSTEM READY · ALL OPERATIONS SIMULATED</span><span>ALPHA 0.2.0</span></footer>
+<dialog id="dialog"><form method="dialog"><div class="dialog-header"><h2 id="dialog-title"></h2><button value="cancel" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body></html>
