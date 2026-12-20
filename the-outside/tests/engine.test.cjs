@@ -16,3 +16,15 @@ s=newRun();assert.equal(E.abort(s).ok,true);assert.equal(s.ending,'escaped');
 s=through(newRun());pick(s,'archive');pick(s,'back');const trace=s.trace;pick(s,'archive');assert.equal(s.trace,trace);
 s=newRun();assert.ok(E.valid(JSON.parse(JSON.stringify(s))));assert.equal(E.choice(s,'nonsense').ok,false);
 console.log('All mission routes, utility programs, failures, save validation and repeat-visit tests passed.');
+
+// Alpha 0.3: street contacts, cyberware, and the optional debt contract.
+s=newRun();pick(s,'accept');pick(s,'streets');pick(s,'streetJob');assert.equal(s.flags.ledgerJob,true);assert.equal(s.rep,1);
+pick(s,'badge');assert.equal(s.money,2000);assert.ok(s.inventory.includes('Cloned service chip'));assert.equal(E.choice(s,'badge').ok,false);
+pick(s,'favor');assert.equal(s.rep,5);pick(s,'back');pick(s,'stock');pick(s,'chip');pick(s,'evade');pick(s,'debtLedger');
+pick(s,'freeDebts');assert.equal(s.flags.debtFreed,true);assert.equal(s.rep,11);assert.equal(E.choice(s,'sellDebts').ok,false);
+pick(s,'back');pick(s,'debtLedger');assert.equal(s.node,'ledger');pick(s,'back');
+getArchive(s);pick(s,'deliver');assert.equal(s.ending,'paid');assert.equal(s.rep,13);
+s=newRun('Architect');pick(s,'accept');pick(s,'overclock');assert.equal(E.maxRAM(s),12);assert.equal(s.ram,12);assert.equal(s.money,750);
+pick(s,'ghost');pick(s,'evade');pick(s,'debtLedger');pick(s,'sellDebts');assert.equal(s.flags.debtSold,true);assert.equal(s.money,2950);assert.equal(E.choice(s,'freeDebts').ok,false);
+s=newRun();delete s.rep;assert.ok(E.valid(s));
+console.log('Street contacts, one-time rewards, debt registry choices, street cred and cyberware tests passed.');

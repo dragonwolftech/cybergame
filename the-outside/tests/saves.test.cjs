@@ -14,3 +14,6 @@ const exported=S.encode(s);assert.deepEqual(S.decode(exported),s);reopened.write
 assert.throws(()=>S.decode('not json'));assert.throws(()=>S.decode(JSON.stringify({format:'the-outside-save',schema:2,state:s})));assert.throws(()=>S.decode(JSON.stringify({...s,neural:500})));assert.throws(()=>S.decode(JSON.stringify({...s,portrait:'invalid'})));
 const unavailable=S.create({getItem(){throw Error()},setItem(){throw Error()}});unavailable.write(0,s,true);assert.equal(unavailable.available(),false);assert.equal(unavailable.get(0).state.node,'security');
 console.log('Save migration, slot isolation, persistent reload, export/import, validation and unavailable-storage tests passed.');
+const oldAlpha=E.start('OLD','Ghost');delete oldAlpha.rep;assert.equal(S.normalize(oldAlpha).rep,0);
+const chrome=E.start('CHROME','Architect');E.profile(chrome,'CHROME','Architect');E.choice(chrome,'accept');E.choice(chrome,'overclock');assert.equal(S.decode(S.encode(chrome)).ram,12);
+console.log('Backward-compatible reputation and upgraded deck saves passed.');
