@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const E=require('../engine.js'),S=require('../saves.js');
 const memory=(initial={})=>{let data={...initial};return {getItem:k=>data[k]??null,setItem:(k,v)=>{data[k]=v}}};
-const old=E.start('LEGACY','Ghost');E.choice(old,'accept');
+const old=E.start('LEGACY','Ghost',3);E.choice(old,'accept');
 let storage=memory({[S.LEGACY]:JSON.stringify(old)}),saves=S.create(storage);
 assert.equal(saves.latest(),0);assert.equal(saves.get(0).state.node,'prep');assert.equal(saves.get(0).state.portrait,'player');
 let s=saves.load(0);s.portrait='runner-a';E.choice(s,'stock');saves.write(0,s,true);
@@ -15,5 +15,9 @@ assert.throws(()=>S.decode('not json'));assert.throws(()=>S.decode(JSON.stringif
 const unavailable=S.create({getItem(){throw Error()},setItem(){throw Error()}});unavailable.write(0,s,true);assert.equal(unavailable.available(),false);assert.equal(unavailable.get(0).state.node,'security');
 console.log('Save migration, slot isolation, persistent reload, export/import, validation and unavailable-storage tests passed.');
 const oldAlpha=E.start('OLD','Ghost');delete oldAlpha.rep;assert.equal(S.normalize(oldAlpha).rep,0);
-const chrome=E.start('CHROME','Architect');E.profile(chrome,'CHROME','Architect');E.choice(chrome,'accept');E.choice(chrome,'overclock');assert.equal(S.decode(S.encode(chrome)).ram,12);
+const chrome=E.start('CHROME','Architect',3);E.profile(chrome,'CHROME','Architect');E.choice(chrome,'accept');E.choice(chrome,'overclock');assert.equal(S.decode(S.encode(chrome)).ram,12);
 console.log('Backward-compatible reputation and upgraded deck saves passed.');
+const v03=E.start('V03','Ghost',3);delete v03.mission;delete v03.campaignHistory;assert.equal(S.normalize(v03).mission,3);
+const newCampaign=E.start('NEW','Ghost');assert.equal(S.decode(S.encode(newCampaign)).mission,1);assert.throws(()=>S.normalize({...newCampaign,mission:7}));
+assert.throws(()=>S.normalize({...newCampaign,mission:2}));
+console.log('Campaign save validation and version 0.3 migration passed.');
