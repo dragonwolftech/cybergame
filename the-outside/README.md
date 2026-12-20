@@ -9,7 +9,7 @@ Open `index.html` in a modern browser. No server, API key, account or package in
 - Progress autosaves in localStorage. Restart to reach another ending.
 
 ## Hosting on GitHub Pages
-Create a new repository and upload the contents of this folder to the repository root (or use a `docs` folder). In repository Settings → Pages, choose Deploy from a branch and select the branch and folder containing index.html. The game uses relative paths, so it works at a project URL.
+Create a new repository and upload the contents of the `dist` directory to the repository root (or use a `docs` folder). In repository Settings → Pages, choose Deploy from a branch and select the branch and folder containing index.html. The game uses relative paths, so it works at a project URL.
 
 ## Development
 - `index.html`: game interface
@@ -31,3 +31,10 @@ This is an original game inspired by the cyberpunk genre and cosmic horror, not 
 - Saved state is local to the browser, not synchronized to a server. Back up your progress from the Saves menu before clearing browser storage.
 
 Run both test suites with `node tests/engine.test.cjs && node tests/saves.test.cjs`.
+
+## Alpha 0.3.0 — Chrome & Concrete
+- Meridian Lower Ward chrome bazaar, Slag Circuit street crew, and Rook's black-market cyberware clinic.
+- Corporate plaza reconnaissance, Black ICE netrunning, an illegal neural accelerator, low-trace contact routes and street cred.
+- Optional cyberware debt registry side contract: help indebted street residents or sell the data to a broker.
+- Original city, clinic, tower and NET environment illustrations.
+- Maintains version 1 save compatibility; older saves receive a default street-cred score.

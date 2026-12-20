@@ -12,10 +12,11 @@ function validState(s){
   for(const k of ["inventory","journal","seen"])if(!s[k].every(x=>typeof x==="string"&&x.length<3000))return false;
   if(!s.history.every(h=>h&&["story","anomaly","system","response"].includes(h.kind)&&typeof h.who==="string"&&h.who.length<200&&Array.isArray(h.lines)&&h.lines.length<=30&&h.lines.every(x=>typeof x==="string"&&x.length<12000)))return false;
   if(s.portrait!==undefined&&!PORTRAITS.includes(s.portrait))return false;
+  if(s.rep!==undefined&&(!Number.isInteger(s.rep)||s.rep<0||s.rep>100))return false;
   try{const n=E.sceneFor(s);return !!n&&typeof n.title==="string"&&Array.isArray(n.choices)}catch(_){return false}
 }
-function normalize(s){if(!validState(s))throw Error("This is not a valid Project Liminal save.");const c=clone(s);c.portrait=c.portrait||"player";return c}
-function encode(s){return JSON.stringify({format:FORMAT,schema:1,build:"0.2.0",exportedAt:new Date().toISOString(),state:normalize(s)},null,2)}
+function normalize(s){if(!validState(s))throw Error("This is not a valid Project Liminal save.");const c=clone(s);c.portrait=c.portrait||"player";c.rep=c.rep??0;return c}
+function encode(s){return JSON.stringify({format:FORMAT,schema:1,build:"0.3.0",exportedAt:new Date().toISOString(),state:normalize(s)},null,2)}
 function decode(text){if(typeof text!=="string"||text.length>2_000_000)throw Error("Save file is too large.");let data;try{data=JSON.parse(text)}catch(_){throw Error("Invalid JSON save file.")}if(data?.format===FORMAT&&data.schema===1)return normalize(data.state);if(data?.version===1)return normalize(data);throw Error("Unsupported save format or version.")}
 function create(storage){
  let slots=Array(SLOT_COUNT).fill(null),active=null,available=true,warning="";
