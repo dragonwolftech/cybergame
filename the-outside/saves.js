@@ -5,7 +5,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 function validState(s){
   if(!E.valid(s)||typeof s.handle!=="string"||s.handle.trim().length===0||s.handle.length>18||!["Ghost","Architect","Anchor"].includes(s.role)||!Number.isInteger(s.turn)||s.turn<0||s.turn>100000) return false;
   if(!s.flags||Array.isArray(s.flags)||typeof s.flags!=="object"||Object.values(s.flags).some(x=>typeof x!=="boolean"))return false;
-  if(s.ending!==null&&s.ending!==s.node||s.ending===null&&["paid","exposed","seal","merged","escaped","caught","death","lost"].includes(s.node))return false;
+  if(s.ending!==null&&(s.ending!==s.node||!E.isEnding(s.node))||s.ending===null&&E.isEnding(s.node))return false;
   for(const k of ["neural","stability","trace","contam","attention"])if(s[k]<0||s[k]>100)return false;
   if(s.ram<0||s.ram>E.maxRAM(s)||s.knowledge<0||s.knowledge>99||s.money<0||s.money>999999)return false;
   if(s.inventory.length>50||s.journal.length>100||s.seen.length>100||s.history.length>100||s.history.length===0)return false;
@@ -15,8 +15,8 @@ function validState(s){
   if(s.rep!==undefined&&(!Number.isInteger(s.rep)||s.rep<0||s.rep>100))return false;
   try{const n=E.sceneFor(s);return !!n&&typeof n.title==="string"&&Array.isArray(n.choices)}catch(_){return false}
 }
-function normalize(s){if(!validState(s))throw Error("This is not a valid Project Liminal save.");const c=clone(s);c.portrait=c.portrait||"player";c.rep=c.rep??0;return c}
-function encode(s){return JSON.stringify({format:FORMAT,schema:1,build:"0.3.0",exportedAt:new Date().toISOString(),state:normalize(s)},null,2)}
+function normalize(s){if(!validState(s))throw Error("This is not a valid Project Liminal save.");const c=clone(s);c.portrait=c.portrait||"player";c.rep=c.rep??0;c.mission=c.mission??3;c.campaignHistory=c.campaignHistory??[];return c}
+function encode(s){return JSON.stringify({format:FORMAT,schema:1,build:"0.4.0",exportedAt:new Date().toISOString(),state:normalize(s)},null,2)}
 function decode(text){if(typeof text!=="string"||text.length>2_000_000)throw Error("Save file is too large.");let data;try{data=JSON.parse(text)}catch(_){throw Error("Invalid JSON save file.")}if(data?.format===FORMAT&&data.schema===1)return normalize(data.state);if(data?.version===1)return normalize(data);throw Error("Unsupported save format or version.")}
 function create(storage){
  let slots=Array(SLOT_COUNT).fill(null),active=null,available=true,warning="";

@@ -39,3 +39,24 @@ body{background:radial-gradient(ellipse at 65% 0%,#30212e,transparent 42%),#080d
 .net-linked .topbar{border-bottom-color:var(--teal)}.net-linked .mission-top{background:linear-gradient(90deg,#11363b,#14232b 55%)}.net-linked .mission-top #chapter,.net-linked .scene-caption .eyebrow{color:var(--teal)}.net-linked .choice{border-left-color:#419e9f}.net-linked .choice .num{color:var(--teal);border-color:#386e76}.net-linked .speaker-strip{background:#13252b;border-color:#3b6569}
 .anomalous .mission-top{background:linear-gradient(90deg,#36224a,#191b2a 60%)}.anomalous .scene-caption .eyebrow{color:#caa8ff}.anomalous .choice{border-left-color:#8867c8}.anomalous .speaker-strip{background:#261c36;border-color:#7456a7}
 @media(max-width:620px){.chrome-profile{grid-column:1/-1}.menu-hero{background-position:68% center}.section-title{font-size:11px}.player-portrait{grid-row:2/4}.wallet strong{font-size:1.25rem}}
+
+/* 0.4 campaign: subtle progress, and distinct art for the deep NET. */
+.campaign-track{display:flex;gap:5px;margin:13px 0 2px}
+.campaign-step{flex:1;display:grid;place-items:center;padding:7px 0;border:1px solid #35454e;color:#98a5ae;background:#10191f;font-size:12px}
+.campaign-step.current{border-color:var(--amber);color:var(--amber);background:#362720;font-weight:bold}
+.campaign-step.complete{color:#88cfc1;border-color:#39786d;background:#18302f}
+.contract-badge #contract-client{border:none;color:inherit;padding:0;letter-spacing:.07em}
+.contract-badge #contract-class{font-size:10px;white-space:normal;text-align:right}
+.scene-hero.station,.speaker-avatar.station{background-image:url('assets/station.webp')}
+.scene-hero.drowned,.speaker-avatar.drowned{background-image:url('assets/drowned.webp')}
+.scene-hero.apparition,.speaker-avatar.apparition{background-image:url('assets/apparition.webp')}
+.scene-hero.abyss,.speaker-avatar.abyss{background-image:url('assets/abyss.webp')}
+.scene-hero.station,.scene-hero.drowned,.scene-hero.apparition,.scene-hero.abyss{background-position:center center!important}
+.deep-contact .scene-hero{border-bottom:2px solid #a27cfb}
+.deep-contact .scene-shade{background:linear-gradient(0deg,#1b102de6,transparent 95%),linear-gradient(90deg,#170c2c86,transparent)}
+.deep-contact .speaker-status{color:#d8b6ff}
+.deep-contact .story-entry.anomaly{border-left:2px solid #b88cfb;padding-left:15px;background:linear-gradient(90deg,#2b1b4466,transparent)}
+.deep-contact .story-entry.anomaly .who{color:#e1b8ff}
+.choice.next-contract{border-color:#f6b45c;background:#302519;}
+.choice.next-contract .num{color:#f6b45c}
+body:not(.horror-revealed) .horror-stat{display:none}

@@ -38,3 +38,12 @@ Run both test suites with `node tests/engine.test.cjs && node tests/saves.test.c
 - Optional cyberware debt registry side contract: help indebted street residents or sell the data to a broker.
 - Original city, clinic, tower and NET environment illustrations.
 - Maintains version 1 save compatibility; older saves receive a default street-cred score.
+
+## Alpha 0.4.0 — The Long Descent
+- Five connected contracts: two grounded cyberpunk opening jobs, Project Liminal, and two escalating investigations of the Partition.
+- Choose whether to continue after a surviving contract. Credits, equipment, street cred, past decisions and exposure persist; downtime restores RAM, resets trace, and partially restores neural integrity and stability.
+- Early contracts conceal the horror meters; late contracts reveal unauthorized packets, digital apparitions, impossible geometry, and autonomous rogue intelligences inspired by literary cosmic horror.
+- Multiple campaign endings, including containment, compromise, retreat, and irreversible identity dissolution. Terminal failures end the campaign.
+- Version 0.3 saves resume in **Mission 3**; new games begin in Mission 1. Previous local save slots and JSON backups remain compatible.
+- Four original environment/apparition illustrations.
+- Full five-mission campaign tested, including a legacy ending that advances into the new missions.
